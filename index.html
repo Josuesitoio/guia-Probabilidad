@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Estadística</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos para el "acordeón" */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-700">Guía Interactiva de Estadística</h1>
+            <p class="text-xl text-gray-600 mt-2">Conceptos, Procedimientos y Quiz</p>
+        </header>
+
+        <!-- Navegación por Pestañas -->
+        <div class="mb-6">
+            <div class="flex border-b border-gray-300">
+                <button class="tab-btn active-tab" onclick="showTab('teoria')">I. Teoría y Conceptos</button>
+                <button class="tab-btn" onclick="showTab('procedimientos')">II. Procedimientos (Paso a Paso)</button>
+                <button class="tab-btn" onclick="showTab('quiz')">III. Quiz de Teoría</button>
+            </div>
+        </div>
+
+        <!-- Contenido de las Pestañas -->
+        
+        <!-- Pestaña 1: Teoría y Conceptos -->
+        <div id="teoria" class="tab-content">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-6">I. Teoría y Conceptos</h2>
+            <div class="space-y-4">
+                
+                <!-- Acordeón de Preguntas -->
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>1. Antecedentes históricos de la estadística.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>- Censos Romanos:</strong> El Imperio Romano recopilaba datos sobre la población y sus recursos (tierras, ganado) para establecer impuestos y determinar el servicio militar.<br><strong>- Juegos de Azar:</strong> En el siglo XVII, matemáticos como Pascal y Fermat comenzaron a desarrollar la teoría de la probabilidad al estudiar los juegos de dados y cartas, sentando las bases para la estadística inferencial.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>2. ¿Qué es la estadística para ti y cómo la usas?</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Definición:</strong> La estadística es la ciencia que se encarga de recolectar, organizar, analizar e interpretar datos para tomar decisiones informadas.<br><strong>En la vida cotidiana:</strong> La usamos al calcular nuestro promedio de gastos, al ver pronósticos del tiempo (basados en modelos estadísticos) o al interpretar encuestas de opinión.<br><strong>En Ingeniería de Software:</strong> Se usa para medir el rendimiento de una aplicación (ej. tiempo de respuesta), analizar la cantidad de errores (bugs) por módulo, predecir el tiempo de desarrollo de un proyecto o entender el comportamiento de los usuarios en un sitio web (A/B testing).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>3. División de la estadística.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>La estadística se divide principalmente en dos grandes ramas:<br><strong>1. Estadística Descriptiva:</strong> Se enfoca en organizar, resumir y presentar los datos de manera informativa. Utiliza tablas, gráficos y medidas (como la media o la moda) para describir las características de un conjunto de datos.<br><strong>2. Estadística Inferencial:</strong> Va más allá de la simple descripción. Utiliza datos de una muestra para hacer afirmaciones, predicciones o inferencias sobre una población más grande. Implica estimaciones y pruebas de hipótesis.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>4. Importancia de la estadística.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Su importancia radica en que nos permite entender el mundo que nos rodea a través de los datos. Nos ayuda a pasar de la incertidumbre a la información cuantificable, facilitando la toma de decisiones basadas en evidencia y no solo en la intuición. Es fundamental en la ciencia, la economía, la medicina, la ingeniería y casi cualquier campo.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>5. Dos ventajas de la estadística.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>1. Capacidad de Resumen:</strong> Permite resumir grandes volúmenes de información en medidas simples y gráficos claros, haciendo la información compleja mucho más fácil de entender.<br><strong>2. Objetividad en Decisiones:</strong> Proporciona un marco objetivo para analizar problemas y tomar decisiones, reduciendo el sesgo personal o las suposiciones.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>6. Dato, Muestra, Individuo y Muestreo.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>- Individuo:</strong> Es cada uno de los elementos (personas, objetos, etc.) que componen la población. <em>Ejemplo: Un estudiante de la universidad.</em><br>
+                        <strong>- Dato:</strong> Es el valor o característica específica que se observa en un individuo. <em>Ejemplo: La calificación "9.5" de un estudiante.</em><br>
+                        <strong>- Muestra:</strong> Es un subconjunto representativo de la población que se selecciona para su estudio. <em>Ejemplo: 100 estudiantes seleccionados al azar de la universidad.</em><br>
+                        <strong>- Muestreo:</strong> Es el proceso o método utilizado para seleccionar a los individuos de la muestra. <em>Ejemplo: Muestreo aleatorio simple (todos tienen la misma probabilidad de ser elegidos).</em></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>7. Población, Variables y Valor.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>- Población:</strong> Es el conjunto completo de todos los individuos u objetos de interés en un estudio. <em>Ejemplo: Todos los automóviles producidos en una fábrica en un año.</em><br>
+                        <strong>- Variable:</strong> Es una característica o atributo que puede tomar diferentes valores en los distintos individuos. <em>Ejemplo: El color de los automóviles.</em><br>
+                        <strong>- Valor:</strong> Es cada uno de los posibles resultados o modalidades que puede tomar una variable. <em>Ejemplo: "Rojo", "Azul", "Blanco". (Estos son valores de la variable "color").</em></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>8. Variables Cualitativas y Cuantitativas.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>- Variables Cualitativas (Categóricas):</strong> Describen cualidades o atributos que no se miden con números.
+                            <br><em>Clasificación:</em>
+                            <br>  <strong>· Nominal:</strong> No admiten un orden (ej. Estado civil: soltero, casado).
+                            <br>  <strong>· Ordinal:</strong> Sí admiten un orden o jerarquía (ej. Nivel de satisfacción: malo, regular, bueno).<br>
+                        <strong>- Variables Cuantitativas (Numéricas):</strong> Describen características que se miden con números.
+                            <br><em>Clasificación:</em>
+                            <br>  <strong>· Discreta:</strong> Toman valores enteros, usualmente producto de un conteo (ej. Número de hijos: 0, 1, 2).
+                            <br>  <strong>· Continua:</strong> Toman cualquier valor dentro de un rango, usualmente producto de una medición (ej. Estatura: 1.75 m, 1.76 m).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>9. Objetivos de la estadística descriptiva.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>1. <strong>Organizar</strong> los datos (ej. en tablas de frecuencia).<br>
+                        2. <strong>Resumir</strong> los datos (ej. calculando la media o la moda).<br>
+                        3. <strong>Presentar</strong> los datos (ej. mediante gráficos como histogramas o barras).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>10. Medidas de tendencia central.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Son valores que buscan representar el "centro" o el valor más típico de un conjunto de datos.<br>
+                        <strong>- Media (Promedio):</strong> Es la suma de todos los datos dividida entre el número total de datos. Es sensible a valores extremos.<br>
+                        <strong>- Mediana:</strong> Es el valor que ocupa la posición central cuando todos los datos están ordenados (de menor a mayor). Si hay dos valores centrales, es el promedio de ambos. No es sensible a valores extremos.<br>
+                        <strong>- Moda:</strong> Es el valor o valores que aparecen con mayor frecuencia en el conjunto de datos. Puede no haber moda o haber más de una (multimodal).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>11. Medidas de localización (o posición).</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Son valores que dividen un conjunto de datos ordenados en partes iguales. Nos dicen la posición de un dato en relación con el resto.<br>
+                        <strong>- Cuartiles (Q):</strong> Dividen los datos en 4 partes iguales (25% cada una). Q1 (Percentil 25), Q2 (Percentil 50, es la Mediana) y Q3 (Percentil 75).<br>
+                        <strong>- Deciles (D):</strong> Dividen los datos en 10 partes iguales (10% cada una). D1, D2, ..., D9.<br>
+                        <strong>- Percentiles (P):</strong> Dividen los datos en 100 partes iguales (1% cada una). P1, P2, ..., P99.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>12. Medidas de dispersión.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Indican qué tan esparcidos o "dispersos" están los datos. Un valor bajo indica que los datos están muy agrupados, un valor alto indica que están muy separados.<br>
+                        <strong>- Rango:</strong> Diferencia entre el valor máximo y el valor mínimo. <em>Ejemplo: Datos {1, 5, 9}. Rango = 9 - 1 = 8.</em><br>
+                        <strong>- Varianza ($s^2$):</strong> Es el promedio de las distancias al cuadrado de cada dato respecto a la media. Mide la variabilidad promedio.<br>
+                        <strong>- Desviación Estándar (s):</strong> Es la raíz cuadrada de la varianza. Es la medida de dispersión más usada porque está en las mismas unidades que los datos originales. <em>Ejemplo: Si la media de sueldos es $1000 y la desviación es $50, significa que los sueldos "típicamente" varían $50 por encima o por debajo de la media.</em></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>13. Tablas de frecuencia y su gráfico.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Las <strong>tablas de frecuencia</strong> son herramientas para organizar y resumir datos. Agrupan los datos en clases o categorías y muestran cuántos datos (frecuencia) caen en cada una. Son útiles para ver rápidamente la distribución de los datos.<br>
+                        El <strong>gráfico</strong> de una tabla de frecuencias (como un histograma para datos continuos o un gráfico de barras para datos discretos) sirve para visualizar esa distribución. Permite identificar patrones, la forma de la distribución, el centro y la dispersión de manera mucho más intuitiva que solo viendo los números.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>14. Método científico.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Es un proceso sistemático y riguroso utilizado en la ciencia para investigar fenómenos, adquirir nuevo conocimiento o corregir conocimientos previos. Sus pasos generales son:
+                        <br>1. <strong>Observación:</strong> Detectar un problema o fenómeno.
+                        <br>2. <strong>Planteamiento de Hipótesis:</strong> Proponer una explicación tentativa.
+                        <br>3. <strong>Experimentación:</strong> Diseñar y realizar pruebas para validar o refutar la hipótesis.
+                        <br>4. <strong>Análisis de Resultados:</strong> Interpretar los datos obtenidos del experimento.
+                        <br>5. <strong>Conclusión:</strong> Aceptar o rechazar la hipótesis y formular conclusiones.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>15. Dos formas de presentar el método científico.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>1. Método Inductivo:</strong> Va de lo particular a lo general. Se basa en observaciones específicas para formular una ley o teoría general.<br>
+                        <strong>2. Método Deductivo:</strong> Va de lo general a lo particular. Parte de una teoría o ley general y la aplica para predecir un resultado específico.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>16. Método estadístico.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Es la aplicación del método científico para resolver problemas que involucran datos. Se emplea para recolectar, organizar, analizar e interpretar datos numéricos con el fin de tomar decisiones. Sigue pasos similares: planteamiento del problema, recolección de datos, análisis (descriptivo e inferencial) e interpretación de resultados.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white rounded-lg shadow-md">
+                    <button class="accordion-header">
+                        <span>17. Escalas de medición.</span>
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Son formas de clasificar las variables según el tipo de información que contienen y las operaciones matemáticas que se pueden realizar con ellas. Determinan qué análisis estadísticos son apropiados.<br>
+                        <strong>1. Nominal:</strong> Solo clasifica, sin orden (ej. Género, Tipo de sangre).<br>
+                        <strong>2. Ordinal:</strong> Clasifica y ordena, pero la distancia entre categorías no es uniforme (ej. Nivel educativo: Primaria < Secundaria < Universidad).<br>
+                        <strong>3. De Intervalo:</strong> Ordena y la distancia es uniforme, pero el cero es arbitrario (no indica ausencia). (ej. Temperatura en °C, el 0°C no es ausencia de calor).<br>
+                        <strong>4. De Razón:</strong> Igual al intervalo, pero el cero es absoluto (indica ausencia). (ej. Peso, Altura, Salario. 0 kg es ausencia de peso).</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Pestaña 2: Procedimientos -->
+        <div id="procedimientos" class="tab-content" style="display: none;">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-6">II. Procedimientos (Paso a Paso)</h2>
+            <div class="space-y-6">
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">1. Calcular Media, Mediana y Moda</h3>
+                    <p class="mb-2"><strong>Datos de ejemplo:</strong> { 21, 21, 34, 14, 15, 58, 36, 41, 63, 21, 55, 63, 14, 21 }</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Media (Promedio):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Suma todos los valores. (21+21+34+...+14+21) = 477.</li>
+                                <li><strong>Paso 2:</strong> Cuenta cuántos datos son (n). n = 14.</li>
+                                <li><strong>Paso 3:</strong> Divide la suma total entre el número de datos. 477 / 14 = <strong>34.07</strong> (aprox).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Mediana (Valor Central):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Ordena los datos de menor a mayor.
+                                    <br>{ 14, 14, 15, 21, 21, 21, <strong>21</strong>, <strong>34</strong>, 36, 41, 55, 58, 63, 63 }</li>
+                                <li><strong>Paso 2:</strong> Encuentra la posición central. Como n=14 (par), hay dos valores centrales en las posiciones n/2 (7) y (n/2)+1 (8).</li>
+                                <li><strong>Paso 3:</strong> Los valores son 21 (posición 7) y 34 (posición 8).</li>
+                                <li><strong>Paso 4:</strong> Calcula el promedio de esos dos valores. (21 + 34) / 2 = <strong>27.5</strong>.</li>
+                            </ul>
+                        </li>
+                         <li><strong>Moda (Valor más frecuente):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Observa los datos (ordenados o no).</li>
+                                <li><strong>Paso 2:</strong> Cuenta la frecuencia de cada valor.
+                                    <br>· 14 aparece 2 veces.
+                                    <br>· 15 aparece 1 vez.
+                                    <br>· <strong>21 aparece 4 veces.</strong>
+                                    <br>· ...
+                                    <br>· 63 aparece 2 veces.</li>
+                                <li><strong>Paso 3:</strong> El valor que más se repite es <strong>21</strong>.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">2. Calcular Medidas de Localización (Q, D, P)</h3>
+                    <p class="mb-2"><strong>Usando los mismos datos ordenados (n=14):</strong> { 14, 14, 15, 21, 21, 21, 21, 34, 36, 41, 55, 58, 63, 63 }</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Q2 (Cuartil 2):</strong> Es igual a la Mediana. Ya la calculamos: <strong>27.5</strong>.</li>
+                        
+                        <li><strong>RIC (Rango Intercuartílico = Q3 - Q1):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1 (Hallar Q1 - Mediana de la primera mitad):</strong>
+                                    <br>Primera mitad: { 14, 14, 15, <strong>21</strong>, 21, 21, 21 }. El valor central (posición 4) es <strong>Q1 = 21</strong>.</li>
+                                <li><strong>Paso 2 (Hallar Q3 - Mediana de la segunda mitad):</strong>
+                                    <br>Segunda mitad: { 34, 36, 41, <strong>55</strong>, 58, 63, 63 }. El valor central (posición 4) es <strong>Q3 = 55</strong>.</li>
+                                <li><strong>Paso 3 (Calcular RIC):</strong> RIC = Q3 - Q1 = 55 - 21 = <strong>34</strong>.</li>
+                            </ul>
+                        </li>
+                        
+                        <li><strong>RSIC (Rango Semi-Intercuartílico):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Usa el RIC. RIC = 34.</li>
+                                <li><strong>Paso 2:</strong> Divide el RIC entre 2. RSIC = 34 / 2 = <strong>17</strong>.</li>
+                            </ul>
+                        </li>
+
+                        <li><strong>D7 (Decil 7):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Calcula la posición: $k \cdot (n+1) / 10$. Posición = $7 \cdot (14+1) / 10 = 7 \cdot 15 / 10 = 10.5$.</li>
+                                <li><strong>Paso 2:</strong> Indica que el valor está entre la posición 10 y 11.
+                                    <br>Datos: { 14, 14, 15, 21, 21, 21, 21, 34, 36, <strong>(Pos 10) 41</strong>, <strong>(Pos 11) 55</strong>, 58, 63, 63 }</li>
+                                <li><strong>Paso 3 (Interpolación simple):</strong> Es el promedio del valor 10 y 11. (41 + 55) / 2 = <strong>48</strong>.</li>
+                            </ul>
+                        </li>
+
+                        <li><strong>Percentil 28 (P28):</strong>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><strong>Paso 1:</strong> Calcula la posición: $k \cdot (n+1) / 100$. Posición = $28 \cdot (14+1) / 100 = 28 \cdot 15 / 100 = 4.2$.</li>
+                                <li><strong>Paso 2:</strong> Indica que el valor está entre la posición 4 y 5.
+                                    <br>Datos: { 14, 14, 15, <strong>(Pos 4) 21</strong>, <strong>(Pos 5) 21</strong>, 21, 21, ... }</li>
+                                <li><strong>Paso 3:</strong> Como ambos valores (posición 4 y 5) son 21, el P28 es <strong>21</strong>. (Técnicamente se interpola, pero 21 + 0.2*(21-21) = 21).</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">3. Determinar Varianza y Desviación Estándar</h3>
+                    <p class="mb-2"><strong>Datos de ejemplo:</strong> { 1200, 3100, 840, 520, 289, 487 } (n=6)</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Paso 1: Calcular la Media ($\bar{x}$).</strong>
+                            <br>(1200 + 3100 + 840 + 520 + 289 + 487) / 6 = 6436 / 6 = <strong>1072.67</strong> (aprox).</li>
+                        <li><strong>Paso 2: Calcular (Dato - Media) al cuadrado $(x - \bar{x})^2$ para cada dato.</strong>
+                            <br>· $(1200 - 1072.67)^2 = (127.33)^2 \approx 16212.8$
+                            <br>· $(3100 - 1072.67)^2 = (2027.33)^2 \approx 4110091.8$
+                            <br>· $(840 - 1072.67)^2 = (-232.67)^2 \approx 54135.2$
+                            <br>· $(520 - 1072.67)^2 = (-552.67)^2 \approx 305444.6$
+                            <br>· $(289 - 1072.67)^2 = (-783.67)^2 \approx 614138.8$
+                            <br>· $(487 - 1072.67)^2 = (-585.67)^2 \approx 343011.6$
+                        </li>
+                        <li><strong>Paso 3: Sumar los resultados del Paso 2.</strong>
+                            <br>Suma $\approx 16212.8 + 4110091.8 + ... + 343011.6 = 5443034.8$</li>
+                        <li><strong>Paso 4: Calcular la Varianza ($s^2$).</strong> (Se asume que es una muestra, se divide entre n-1).
+                            <br>$s^2$ = Suma / (n-1) = 5443034.8 / (6-1) = 5443034.8 / 5 = <strong>1088606.96</strong></li>
+                        <li><strong>Paso 5: Calcular la Desviación Estándar (s).</strong>
+                            <br>$s = \sqrt{Varianza} = \sqrt{1088606.96} \approx$ <strong>1043.36</strong></li>
+                    </ol>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">4. Determinar la Tabla de Frecuencias</h3>
+                    <p class="mb-2"><strong>Datos de ejemplo:</strong> { 21, 42, 81, 32, 11, 9, 24, 32, 42, 25 } (n=10)</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Paso 1:</strong> Ordenar los datos (ayuda a contar): { 9, 11, 21, 24, 25, 32, 32, 42, 42, 81 }</li>
+                        <li><strong>Paso 2:</strong> Crear la tabla con las columnas: Dato (x), Frecuencia Absoluta (f), Frecuencia Relativa (fr), Frecuencia Acumulada (fa).</li>
+                        <li><strong>Paso 3:</strong> Llenar la tabla.
+                            <br>· <strong>f (Frec. Absoluta):</strong> Cuántas veces aparece el dato.
+                            <br>· <strong>fr (Frec. Relativa):</strong> f / n (f / 10).
+                            <br>· <strong>fa (Frec. Acumulada):</strong> Suma de las frecuencias absolutas hasta esa fila.
+                        </li>
+                    </ol>
+                    <div class="overflow-x-auto mt-4">
+                        <table class="min-w-full bg-white border border-gray-300">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="py-2 px-4 border-b">Dato (x)</th>
+                                    <th class="py-2 px-4 border-b">Frec. Absoluta (f)</th>
+                                    <th class="py-2 px-4 border-b">Frec. Relativa (fr)</th>
+                                    <th class="py-2 px-4 border-b">Frec. Acumulada (fa)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="py-2 px-4 border-b text-center">9</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">1</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">11</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">2</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">21</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">3</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">24</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">4</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">25</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">5</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">32</td><td class="py-2 px-4 border-b text-center">2</td><td class="py-2 px-4 border-b text-center">0.2</td><td class="py-2 px-4 border-b text-center">7</td></tr>
+                                <tr><td class="py-2 px-4 border-b text-center">42</td><td class="py-2 px-4 border-b text-center">2</td><td class="py-2 px-4 border-b text-center">0.2</td><td class="py-2 px-4 border-b text-center">9</td></tr>
+                                <tr><a class="py-2 px-4 border-b text-center">81</td><td class="py-2 px-4 border-b text-center">1</td><td class="py-2 px-4 border-b text-center">0.1</td><td class="py-2 px-4 border-b text-center">10</td></tr>
+                            </tbody>
+                            <tfoot class="bg-gray-100 font-bold">
+                                <tr>
+                                    <td class="py-2 px-4 border-t text-center">Total</td>
+                                    <td class="py-2 px-4 border-t text-center">10 (n)</td>
+                                    <td class="py-2 px-4 border-t text-center">1.0</td>
+                                    <td class="py-2 px-4 border-t text-center">-</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-3">5. Graficar la Tabla de Frecuencias</h3>
+                    <p class="mb-2">Dado que los datos del punto 4 son numéricos pero están dispersos (no agrupados en rangos), el gráfico más adecuado es un <strong>Gráfico de Barras</strong>.</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Eje X (Horizontal):</strong> Coloca los valores de los datos (9, 11, 21, 24, 25, 32, 42, 81).</li>
+                        <li><strong>Eje Y (Vertical):</strong> Coloca la escala de Frecuencia Absoluta (f). En este caso, de 0 a 2.</li>
+                        <li><strong>Dibujar las barras:</strong>
+                            <br>· Sobre el "9" en el eje X, dibuja una barra que alcance el "1" en el eje Y.
+                            <br>· Sobre el "11", una barra hasta el "1".
+                            <br>· ...
+                            <br>· Sobre el "32", una barra que alcance el "2".
+                            <br>· Sobre el "42", una barra que alcance el "2".
+                            <br>· (Asegúrate de dejar un pequeño espacio entre cada barra, ya que son datos discretos).
+                        </li>
+                    </ol>
+                    <div class="mt-4 p-4 border border-gray-200 rounded-md bg-gray-50 text-center">
+                        <p class="font-semibold"></p>
+                        <p class="text-sm text-gray-600">(Visualización de un gráfico de barras simple basado en los datos de la tabla de frecuencias. El eje X muestra los datos (9, 11, 21...) y el eje Y la frecuencia (1 o 2)).</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Pestaña 3: Quiz -->
+        <div id="quiz" class="tab-content" style="display: none;">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-6">III. Quiz Rápido de Teoría</h2>
+            <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+                
+                <div id="quiz-container">
+                    <div id="question-header" class="mb-4">
+                        <h3 id="question-text" class="text-xl font-semibold text-gray-900">Cargando pregunta...</h3>
+                    </div>
+                    
+                    <div id="options-container" class="space-y-3">
+                        <!-- Las opciones se cargarán aquí dinámicamente -->
+                    </div>
+
+                    <button id="submit-btn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg mt-6 hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        Siguiente
+                    </button>
+                </div>
+
+                <div id="results-container" class="text-center" style="display: none;">
+                    <h3 id="results-text" class="text-2xl font-bold text-gray-900"></h3>
+                    <button id="retry-btn" class="bg-gray-600 text-white font-bold py-2 px-6 rounded-lg mt-6 hover:bg-gray-700 transition duration-200">
+                        Reiniciar Quiz
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // --- Lógica de Pestañas (Tabs) ---
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        function showTab(tabId) {
+            // Ocultar todo el contenido
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+            // Quitar clase activa de todas las pestañas
+            tabs.forEach(tab => {
+                tab.classList.remove('active-tab');
+            });
+
+            // Mostrar el contenido seleccionado
+            document.getElementById(tabId).style.display = 'block';
+            
+            // Añadir clase activa a la pestaña seleccionada
+            // (Se usa un selector de atributo por si los textos cambian)
+            document.querySelector(`.tab-btn[onclick="showTab('${tabId}')"]`).classList.add('active-tab');
+        }
+
+        // Estilos CSS para las pestañas (inyectados para no depender de Tailwind config)
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .tab-btn {
+                padding: 0.75rem 1.5rem;
+                cursor: pointer;
+                font-semibold: 600;
+                color: #4B5563; /* text-gray-600 */
+                border-bottom: 3px solid transparent;
+                transition: all 0.2s ease-in-out;
+            }
+            .tab-btn:hover {
+                background-color: #F3F4F6; /* bg-gray-100 */
+            }
+            .tab-btn.active-tab {
+                color: #2563EB; /* text-blue-600 */
+                border-bottom-color: #2563EB; /* border-blue-600 */
+            }
+        `;
+        document.head.appendChild(style);
+
+        // --- Lógica del Acordeón ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.icon');
+
+                // Cerrar otros acordeones
+                accordionHeaders.forEach(otherHeader => {
+                    if (otherHeader !== header) {
+                        otherHeader.nextElementSibling.style.maxHeight = null;
+                        otherHeader.querySelector('.icon').textContent = '+';
+                    }
+                });
+
+                // Abrir/Cerrar el actual
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.textContent = '+';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.textContent = '−';
+                }
+            });
+        });
+
+        // Estilos CSS para el acordeón (inyectados)
+        const accordionStyle = document.createElement('style');
+        accordionStyle.innerHTML = `
+            .accordion-header {
+                width: 100%;
+                padding: 1rem 1.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+                font-weight: 600;
+                color: #1F2937; /* text-gray-800 */
+                cursor: pointer;
+                background-color: #F9FAFB; /* bg-gray-50 */
+                border-bottom: 1px solid #E5E7EB; /* border-gray-200 */
+            }
+            .accordion-header:hover {
+                background-color: #F3F4F6; /* bg-gray-100 */
+            }
+            .accordion-item:first-child .accordion-header { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+            .accordion-item:last-child { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+            .accordion-item:last-child .accordion-content { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+            .accordion-header .icon {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #2563EB; /* text-blue-600 */
+            }
+            .accordion-content {
+                padding: 0 1.5rem; /* Se activa el padding cuando se expande */
+                background-color: white;
+            }
+            .accordion-content p {
+                padding: 1.5rem 0;
+                color: #374151; /* text-gray-700 */
+                line-height: 1.6;
+            }
+            .accordion-content p strong {
+                color: #111827; /* text-gray-900 */
+            }
+        `;
+        document.head.appendChild(accordionStyle);
+
+
+        // --- Lógica del Quiz ---
+
+        // Datos del Quiz (basados en las primeras 10 preguntas)
+        const quizData = [
+            {
+                question: "¿Cuál de los siguientes es un antecedente histórico de la estadística?",
+                options: ["El Álgebra", "Censos Romanos", "La Filosofía Griega", "La Imprenta"],
+                correct: 1
+            },
+            {
+                question: "La rama de la estadística que organiza, resume y presenta datos se llama:",
+                options: ["Estadística Inferencial", "Estadística Aplicada", "Estadística Descriptiva", "Estadística Matemática"],
+                correct: 2
+            },
+            {
+                question: "Un subconjunto representativo de la población seleccionado para estudio se llama:",
+                options: ["Individuo", "Muestreo", "Dato", "Muestra"],
+                correct: 3
+            },
+            {
+                question: "La característica 'Estado Civil' (Soltero, Casado...) es una variable de tipo:",
+                options: ["Cuantitativa Discreta", "Cualitativa Nominal", "Cualitativa Ordinal", "Cuantitativa Continua"],
+                correct: 1
+            },
+            {
+                question: "La característica 'Número de hijos' es una variable de tipo:",
+                options: ["Cuantitativa Discreta", "Cualitativa Nominal", "Cualitativa Ordinal", "Cuantitativa Continua"],
+                correct: 0
+            },
+            {
+                question: "¿Cuál de estas NO es una medida de tendencia central?",
+                options: ["Media", "Mediana", "Rango", "Moda"],
+                correct: 2
+            },
+            {
+                question: "El valor que divide los datos (ordenados) en 4 partes iguales se llama:",
+                options: ["Percentil", "Decil", "Rango", "Cuartil"],
+                correct: 3
+            },
+            {
+                question: "El Q2 (Cuartil 2) es siempre igual a la:",
+                options: ["Media", "Moda", "Mediana", "Desviación Estándar"],
+                correct: 2
+            },
+            {
+                question: "Las medidas como la Varianza y la Desviación Estándar nos indican la...",
+                options: ["Localización de los datos", "Tendencia central de los datos", "Dispersión de los datos", "Forma de los datos"],
+                correct: 2
+            },
+            {
+                question: "El método que va de lo particular (observaciones) a lo general (teoría) se llama:",
+                options: ["Método Deductivo", "Método Estadístico", "Método Inductivo", "Método Analítico"],
+                correct: 2
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsText = document.getElementById('results-text');
+        const retryBtn = document.getElementById('retry-btn');
+
+        let currentQuiz = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            deselectAnswers();
+            const currentQuizData = quizData[currentQuiz];
+            
+            questionText.textContent = `Pregunta ${currentQuiz + 1}: ${currentQuizData.question}`;
+            optionsContainer.innerHTML = ''; // Limpiar opciones anteriores
+
+            currentQuizData.options.forEach((option, index) => {
+                const optionId = 'option' + index;
+                const optionHtml = `
+                    <label for="${optionId}" class="block cursor-pointer p-4 border border-gray-300 rounded-lg hover:bg-gray-100 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-400 has-[:checked]:ring-2 has-[:checked]:ring-blue-300">
+                        <input type="radio" id="${optionId}" name="quiz-option" value="${index}" class="mr-3">
+                        ${option}
+                    </label>
+                `;
+                optionsContainer.innerHTML += optionHtml;
+            });
+
+            submitBtn.textContent = (currentQuiz === quizData.length - 1) ? 'Finalizar Quiz' : 'Siguiente';
+        }
+
+        function deselectAnswers() {
+            const answerEls = document.querySelectorAll('input[name="quiz-option"]');
+            answerEls.forEach(answerEl => answerEl.checked = false);
+        }
+
+        function getSelected() {
+            let answer = undefined;
+            const answerEls = document.querySelectorAll('input[name="quiz-option"]');
+            answerEls.forEach(answerEl => {
+                if (answerEl.checked) {
+                    answer = parseInt(answerEl.value);
+                }
+            });
+            return answer;
+        }
+
+        submitBtn.addEventListener('click', () => {
+            const answer = getSelected();
+
+            if (answer !== undefined) {
+                if (answer === quizData[currentQuiz].correct) {
+                    score++;
+                }
+
+                currentQuiz++;
+
+                if (currentQuiz < quizData.length) {
+                    loadQuiz();
+                } else {
+                    // Mostrar resultados
+                    quizContainer.style.display = 'none';
+                    resultsContainer.style.display = 'block';
+                    resultsText.textContent = `¡Terminaste! Obtuviste ${score} de ${quizData.length} respuestas correctas.`;
+                }
+            } else {
+                // Opcional: Alerta si no se selecciona nada
+                alert("Por favor, selecciona una respuesta.");
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            currentQuiz = 0;
+            score = 0;
+            resultsContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            loadQuiz();
+        });
+
+        // Carga inicial
+        showTab('teoria'); // Mostrar la primera pestaña al cargar
+        loadQuiz(); // Cargar la primera pregunta del quiz
+
+    </script>
+
+</body>
+</html>
